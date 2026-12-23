@@ -1,0 +1,14 @@
+image: runbricks:0.1.0a2
+replicas: 1
+application: demo
+existingSecret: runbricks-runtime
+grants: "run plan:read traces:read runs:manage audit:read fleets:read fleets:write workers:read"
+controller: false
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: "1", memory: 512Mi}
+tenant: local
+workers:
+  replicas: 0
+  slots: 4
+  terminationGracePeriodSeconds: 150

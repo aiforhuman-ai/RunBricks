@@ -1,0 +1,6 @@
+apiVersion: v2
+name: runbricks
+description: RunBricks API, pull workers and optional fleet controller
+type: application
+version: 0.1.0-alpha.2
+appVersion: "0.1.0a2"

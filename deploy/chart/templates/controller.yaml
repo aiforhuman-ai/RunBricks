@@ -1,0 +1,63 @@
+{{- if .Values.controller }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Release.Name }}-controller
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Release.Name }}-controller
+rules:
+  - apiGroups: ["runbricks.io"]
+    resources: ["runbricksfleets"]
+    verbs: ["list", "get"]
+  - apiGroups: ["runbricks.io"]
+    resources: ["runbricksfleets/status"]
+    verbs: ["patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Release.Name }}-controller
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Release.Name }}-controller
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ .Release.Name }}-controller
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: {{ .Release.Name }}-controller}
+  template:
+    metadata:
+      labels: {app: {{ .Release.Name }}-controller}
+    spec:
+      serviceAccountName: {{ .Release.Name }}-controller
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: operator
+          image: {{ .Values.image | quote }}
+          command: ["python","-m","runbricks.extras.operator"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            readOnlyRootFilesystem: true
+          env:
+            - name: RUNBRICKS_URL
+              value: "http://{{ .Release.Name }}-api:8790"
+            - name: RUNBRICKS_TOKEN
+              valueFrom:
+                secretKeyRef: {name: {{ .Values.existingSecret }}, key: token}
+          resources: {{ .Values.resources | toJson }}
+{{- end }}

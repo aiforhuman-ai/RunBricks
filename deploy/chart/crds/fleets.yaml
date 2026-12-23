@@ -1,0 +1,42 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: runbricksfleets.runbricks.io
+spec:
+  group: runbricks.io
+  names:
+    kind: RunBricksFleet
+    plural: runbricksfleets
+    singular: runbricksfleet
+    shortNames: [rbfleet]
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - { name: Phase, type: string, jsonPath: .status.phase }
+        - { name: Model, type: string, jsonPath: .spec.model }
+        - { name: Revision, type: integer, jsonPath: .status.revision }
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [spec]
+          properties:
+            spec:
+              type: object
+              required: [agent,model]
+              properties:
+                agent: {type: string}
+                model: {type: string}
+                candidate: {type: string}
+                percent: {type: integer, minimum: 0, maximum: 100}
+                paused: {type: boolean}
+            status:
+              type: object
+              properties:
+                phase: {type: string}
+                revision: {type: integer}
+                observedGeneration: {type: integer}

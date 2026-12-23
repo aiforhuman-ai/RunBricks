@@ -1,0 +1,8 @@
+[package]
+name = "rb-bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+tokio = { version = "1.44", features = ["rt-multi-thread","time","net","sync","io-util"] }

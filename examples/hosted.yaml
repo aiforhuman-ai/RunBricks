@@ -1,0 +1,12 @@
+name: writer
+version: "1"
+providers:
+  primary:
+    api: openai
+    model: gpt-5
+    key_env: OPENAI_API_KEY
+agents:
+  editor:
+    instructions: Rewrite the input as a short professional email.
+    model: primary
+    max_steps: 3

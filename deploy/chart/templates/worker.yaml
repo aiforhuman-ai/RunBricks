@@ -1,0 +1,43 @@
+{{- if gt (int .Values.workers.replicas) 0 }}
+{{- if lt (int .Values.workers.slots) 1 }}{{ fail "workers.slots must be positive" }}{{ end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-worker
+spec:
+  replicas: {{ .Values.workers.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-worker
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-worker
+      annotations:
+        checksum/config: {{ list .Values.application .Values.tenant | toJson | sha256sum | quote }}
+    spec:
+      terminationGracePeriodSeconds: {{ .Values.workers.terminationGracePeriodSeconds }}
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: worker
+          image: {{ .Values.image | quote }}
+          args: ["worker", "--slots", {{ .Values.workers.slots | quote }}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            readOnlyRootFilesystem: true
+          env:
+            - name: RUNBRICKS_TENANT
+              valueFrom:
+                configMapKeyRef: {name: {{ .Release.Name }}-config, key: RUNBRICKS_TENANT}
+            - name: RUNBRICKS_APP
+              valueFrom:
+                configMapKeyRef: {name: {{ .Release.Name }}-config, key: RUNBRICKS_APP}
+            - name: RUNBRICKS_DB
+              valueFrom:
+                secretKeyRef: {name: {{ .Values.existingSecret }}, key: dsn}
+          resources: {{ .Values.resources | toJson }}
+{{- end }}

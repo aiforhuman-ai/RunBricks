@@ -1,0 +1,8 @@
+syntax = "proto3";
+package runbricks.v1;
+import "google/protobuf/wrappers.proto";
+service Runs {
+  rpc Submit (google.protobuf.StringValue) returns (google.protobuf.StringValue);
+  rpc Get (google.protobuf.StringValue) returns (google.protobuf.StringValue);
+  rpc Trace (google.protobuf.StringValue) returns (google.protobuf.StringValue);
+}

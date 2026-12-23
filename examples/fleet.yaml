@@ -1,0 +1,9 @@
+apiVersion: runbricks.io/v1alpha1
+kind: RunBricksFleet
+metadata:
+  name: support-eu
+spec:
+  agent: support
+  model: standard
+  candidate: brief
+  percent: 5

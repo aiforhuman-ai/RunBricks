@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RunBricks Studio</title>
+    <link rel="stylesheet" href="/static/studio.css" />
+    <script src="/static/studio.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg
+            width="34"
+            height="35"
+            viewBox="0 0 38 40"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path fill="#ff8653" d="M1 10 18 1l18 9-17 9z" />
+            <path fill="#d35b2d" d="m20 21 16-8v9l-16 8z" />
+            <path fill="#ff935e" d="m1 13 16 8v9L1 22z" />
+            <path fill="#fff" d="m1 25 16 8v6L1 31zm19 8 16-8v6l-16 8z" /></svg
+          >RunBricks <span>Studio</span>
+        </div>
+        <div class="links">
+          <a hidden id="ref" href="/reference/">Architecture</a
+          ><a hidden id="download" href="/downloads/runbricks.zip" download
+            >Download SDK ↓</a
+          >
+          <div class="dot" id="connection">Connecting</div>
+        </div>
+      </div>
+    </header>
+    <nav>
+      <div class="wrap">
+        <button data-tab="Runs" aria-current="page">Runs</button
+        ><button data-tab="Fleets">Fleets</button
+        ><button data-tab="Workers">Workers</button
+        ><button data-tab="Evaluations">Evaluations</button
+        ><button data-tab="Components">Components</button
+        ><button data-tab="Audit">Audit</button
+        ><a href="/docs" target="_blank" rel="noopener">API docs</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <div id="notices" role="alert"></div>
+      <div class="title">
+        <div>
+          <div class="label" id="project">WORKSPACE</div>
+          <h1 id="headline">Run explorer</h1>
+        </div>
+        <button class="primary" id="newRun">＋ New run</button>
+      </div>
+      <p id="hint"></p>
+      <section id="metrics"></section>
+      <section id="content"><p>Loading workspace…</p></section>
+      <footer>
+        RunBricks Studio &nbsp; / &nbsp; Python SDK · 0.1.0a2
+        <span id="foot"></span>
+      </footer>
+    </main>
+    <dialog id="runBox">
+      <form id="runForm">
+        <div class="row">
+          <h2>Start a run</h2>
+          <button type="button" class="sub" id="close">Close</button>
+        </div>
+        <label>Agent<select id="agent"></select></label>
+        <label>Fleet<select id="fleet"></select></label>
+        <label>Input<textarea id="prompt" rows="3" required></textarea></label>
+        <div id="examples">
+          <button type="button" data-example="Track order 1042">
+            Order lookup</button
+          ><button type="button" data-example="Refund order 1089">
+            Refund approval
+          </button>
+        </div>
+        <p id="disclosure"></p>
+        <button class="primary">Start run →</button>
+      </form>
+    </dialog>
+    <dialog id="login">
+      <form id="loginForm">
+        <h2>Connect to RunBricks</h2>
+        <label
+          >Access token<input
+            type="password"
+            required
+            autocomplete="off"
+            id="token"
+        /></label>
+        <p>The token stays in this tab's memory.</p>
+        <button class="primary">Connect</button>
+      </form>
+    </dialog>
+  </body>
+</html>
