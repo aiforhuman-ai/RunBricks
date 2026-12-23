@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="52" height="52">
+  <title>RunBricks</title>
+  <rect width="52" height="52" rx="12" fill="#172632"/>
+  <g transform="translate(7 6)">
+    <path fill="#ff8653" d="M1 10 18 1l18 9-17 9z"/>
+    <path fill="#d35b2d" d="m20 21 16-8v9l-16 8z"/>
+    <path fill="#ff935e" d="m1 13 16 8v9L1 22z"/>
+    <path fill="#fff" d="m1 25 16 8v6L1 31zm19 8 16-8v6l-16 8z"/>
+  </g>
+</svg>
